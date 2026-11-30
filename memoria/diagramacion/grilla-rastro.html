@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grilla RASTRO — montaje de memoria</title>
+<style>
+:root{
+  --blanco:#FBFBF8; --negro:#121210; --verde:#8FE000; --verdeT:#8FE000;
+  --tinta:#ECECE2; --tenue:#7E7E72; --linea:#34342C; --caja:#1E1E1A;
+  --bg:var(--negro); --fg:var(--tinta); --sub:var(--tenue); --line:var(--linea); --panel:var(--caja);
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg); margin:0;
+  font-family:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  padding:20px 16px 40px;
+}
+.wrap{max-width:1400px; margin:0 auto;}
+h1{font-family:"Syne","Helvetica Neue",sans-serif; font-weight:700; font-size:20px; letter-spacing:0.01em; margin:0 0 4px;}
+.sub{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--sub); margin:0 0 18px;}
+.tabs{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;}
+.tab{
+  font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:0.03em;
+  padding:7px 11px; border:1px solid var(--line); border-radius:3px; background:transparent; color:var(--sub);
+  cursor:pointer; min-width:0;
+}
+.tab.on{background:var(--verde); border-color:var(--verde); color:var(--negro); font-weight:600;}
+.tab:hover:not(.on){border-color:var(--verdeT); color:var(--fg);}
+.pagebar{display:flex; align-items:center; gap:8px; margin-bottom:16px; flex-wrap:wrap;}
+.ptab{
+  font-family:"IBM Plex Mono",monospace; font-size:11px; padding:5px 9px; border:1px solid var(--line);
+  border-radius:3px; background:transparent; color:var(--sub); cursor:pointer;
+}
+.ptab.on{border-color:var(--verdeT); color:var(--fg); font-weight:600;}
+.addpage{font-family:"IBM Plex Mono",monospace; font-size:11px; padding:5px 9px; border:1px dashed var(--line); border-radius:3px; background:transparent; color:var(--sub); cursor:pointer;}
+.addpage:hover{color:var(--verdeT); border-color:var(--verdeT);}
+.delpage{font-family:"IBM Plex Mono",monospace; font-size:10px; color:var(--sub); background:none; border:none; cursor:pointer; padding:5px; opacity:0.6;}
+.delpage:hover{opacity:1; color:#c0392b;}
+
+.main{display:grid; grid-template-columns:1fr 300px; gap:22px; align-items:start;}
+@media (max-width:860px){ .main{grid-template-columns:1fr;} }
+
+.canvas-box{border:1px solid var(--line); border-radius:4px; position:relative; background:var(--bg); min-width:0;}
+svg{display:block; width:100%; height:auto; touch-action:none; cursor:crosshair; border-radius:4px;}
+.legend{display:flex; gap:16px; flex-wrap:wrap; font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--sub); margin-top:8px;}
+.legend span{display:inline-flex; align-items:center; gap:5px;}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block;}
+
+.side{min-width:0;}
+.panel{border:1px solid var(--line); border-radius:4px; padding:14px; margin-bottom:14px;}
+.panel h3{font-family:"IBM Plex Mono",monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--verdeT); margin:0 0 10px; font-weight:600;}
+.field{margin-bottom:10px;}
+.field label{display:block; font-family:"IBM Plex Mono",monospace; font-size:10px; color:var(--sub); margin-bottom:4px; letter-spacing:0.02em;}
+.field input[type=text], .field select, .field textarea{
+  width:100%; font-family:"IBM Plex Sans",sans-serif; font-size:13px; padding:7px 8px;
+  border:1px solid var(--line); border-radius:3px; background:var(--bg); color:var(--fg);
+}
+.btnrow{display:flex; gap:8px; margin-top:4px;}
+button.primary{
+  font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600; letter-spacing:0.03em;
+  background:var(--verde); color:var(--negro); border:none; border-radius:3px; padding:8px 12px; cursor:pointer; flex:1;
+}
+button.ghost{
+  font-family:"IBM Plex Mono",monospace; font-size:11px; background:none; color:var(--sub);
+  border:1px solid var(--line); border-radius:3px; padding:8px 12px; cursor:pointer;
+}
+button.primary:hover{background:var(--verdeT);}
+button.ghost:hover{color:var(--fg); border-color:var(--verdeT);}
+.hint{font-size:11.5px; color:var(--sub); line-height:1.5;}
+.boxlist{display:flex; flex-direction:column; gap:8px; max-height:380px; overflow-y:auto;}
+.boxitem{border:1px solid var(--line); border-radius:3px; padding:8px 9px; font-size:12px;}
+.boxitem .bt{font-family:"IBM Plex Mono",monospace; font-size:9.5px; color:var(--verdeT); letter-spacing:0.04em; text-transform:uppercase;}
+.boxitem .bl{margin:3px 0 4px; line-height:1.3;}
+.boxitem .bm{font-family:"IBM Plex Mono",monospace; font-size:10px; color:var(--sub);}
+.boxitem .bx{float:right; background:none; border:none; color:var(--sub); cursor:pointer; font-size:14px; line-height:1;}
+.boxitem .bx:hover{color:#c0392b;}
+.empty{font-size:12px; color:var(--sub); font-style:italic;}
+.status{font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--sub); margin-top:6px;}
+.status.ok{color:var(--verdeT);}
+textarea#exportBox{height:140px; font-family:"IBM Plex Mono",monospace; font-size:10.5px; white-space:pre;}
+.banner{font-family:"IBM Plex Mono",monospace; font-size:11px; padding:8px 10px; border-radius:3px; margin-bottom:12px; background:var(--panel); border:1px solid var(--line); color:var(--sub);}
+.previewbar{display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;}
+.filelabel{font-family:"IBM Plex Mono",monospace; font-size:11px; background:none; color:var(--sub); border:1px solid var(--line); border-radius:3px; padding:7px 10px; cursor:pointer;}
+.filelabel:hover{color:var(--fg); border-color:var(--verdeT);}
+#bgOpacity{accent-color:var(--verde);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Grilla RASTRO — montaje de memoria (versión local)</h1>
+  <p class="sub">réplica exacta de rastro.typ: página 1920×1080pt · 6 módulos de 270pt · gutter 20pt · línea base 30pt. Cada pestaña es un estilo (permanentes, textos, pies de imagen…); dentro de un estilo, las páginas son sus variantes. Arrastra sobre la página para marcar dónde va cada elemento.</p>
+  <div class="banner">Este archivo es 100% local: todo queda guardado en este navegador (localStorage) al instante, sin depender de internet. Cuando termines de marcar, usa "Copiar JSON" o "Descargar JSON" en el panel de abajo: el archivo trae todos los estilos juntos.</p>
+
+  <div class="tabs" id="tabsSec"></div>
+  <div class="pagebar" id="tabsPage"></div>
+
+  <div class="main">
+    <div>
+      <div class="previewbar" id="previewbar">
+        <label class="filelabel" for="bgFile">Cargar previsualización de esta página (PNG/JPG)</label>
+        <input type="file" id="bgFile" accept="image/*" style="display:none;">
+        <span id="bgInfo" class="hint" style="margin-left:4px;"></span>
+        <span id="bgControls" hidden style="display:flex; align-items:center; gap:8px; margin-left:auto;">
+          <label class="hint" style="margin:0;">opacidad</label>
+          <input type="range" id="bgOpacity" min="0" max="100" value="60">
+          <button class="ghost" id="bgRemove" style="padding:4px 8px;">quitar</button>
+        </span>
+      </div>
+      <div class="canvas-box">
+        <svg id="svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--caja)"></i> módulo 1 / 6 — aire, sangrado</span>
+        <span><i class="sw" style="background:color-mix(in srgb, var(--verde) 18%, transparent)"></i> columna A (mód. 2–3)</span>
+        <span><i class="sw" style="background:color-mix(in srgb, var(--verdeT) 14%, transparent)"></i> columna B (mód. 4–5)</span>
+        <span><i class="sw" style="border:1px solid var(--verde); background:none; width:9px; height:9px;"></i> elemento marcado</span>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="panel" id="formPanel" hidden>
+        <h3>Nuevo elemento</h3>
+        <div class="field">
+          <label id="fLabelLbl">Qué va aquí</label>
+          <input type="text" id="fLabel" placeholder="ej. Figura 01 · pipeline de metadatos" maxlength="300">
+        </div>
+        <div class="field" style="display:flex; align-items:flex-start; gap:8px;">
+          <input type="checkbox" id="fLiteral" style="margin-top:3px;">
+          <label for="fLiteral" style="margin:0; color:var(--fg);">Es texto exacto — va tal cual, palabra por palabra (ej. "RASTRO", "PÁGINA 04", un logo, un dato fijo). Si lo dejas sin marcar, lo tomo como descripción para mí, no como el texto final.</label>
+        </div>
+        <div class="field">
+          <label>Tipo</label>
+          <select id="fTipo">
+            <option value="figura">Figura / diagrama</option>
+            <option value="tabla">Tabla</option>
+            <option value="cita">Cita destacada / pull quote</option>
+            <option value="nota">Nota al margen</option>
+            <option value="texto">Bloque de texto / párrafos</option>
+            <option value="titulo">Título de sección (##)</option>
+            <option value="permanente">Permanente (encabezado/folio/logo/dato fijo)</option>
+          </select>
+        </div>
+        <div class="field" id="textoFields" hidden>
+          <label>Columnas dentro del bloque</label>
+          <select id="fColumnas">
+            <option value="1">1 columna</option>
+            <option value="2" selected>2 columnas</option>
+            <option value="3">3 columnas</option>
+            <option value="4">4 columnas</option>
+          </select>
+          <label style="margin-top:8px;">Estilo de párrafo</label>
+          <select id="fEstilo">
+            <option value="cuerpo">Cuerpo normal (justificado)</option>
+            <option value="nota">Nota / pie, más chico</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Coordenadas (módulo 1–6 · línea 1–30) — también editable a mano</label>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="number" id="fMod0" min="1" max="6" style="width:46px; padding:6px 4px; text-align:center; font-family:'IBM Plex Mono',monospace; border:1px solid var(--line); border-radius:3px; background:var(--bg); color:var(--fg);">
+            <span style="color:var(--sub); font-size:11px;">a</span>
+            <input type="number" id="fMod1" min="1" max="6" style="width:46px; padding:6px 4px; text-align:center; font-family:'IBM Plex Mono',monospace; border:1px solid var(--line); border-radius:3px; background:var(--bg); color:var(--fg);">
+            <span style="color:var(--sub); font-size:11px; margin-left:4px;">·</span>
+            <input type="number" id="fLin0" min="1" max="30" style="width:46px; padding:6px 4px; text-align:center; font-family:'IBM Plex Mono',monospace; border:1px solid var(--line); border-radius:3px; background:var(--bg); color:var(--fg);">
+            <span style="color:var(--sub); font-size:11px;">a</span>
+            <input type="number" id="fLin1" min="1" max="30" style="width:46px; padding:6px 4px; text-align:center; font-family:'IBM Plex Mono',monospace; border:1px solid var(--line); border-radius:3px; background:var(--bg); color:var(--fg);">
+          </div>
+        </div>
+        <div class="btnrow">
+          <button class="primary" id="fSave">Guardar (Enter)</button>
+          <button class="ghost" id="fCancel">Cancelar (Esc)</button>
+        </div>
+      </div>
+
+      <div class="panel" id="hintPanel">
+        <h3>Cómo usarlo</h3>
+        <p class="hint">Clic simple = recuadro rápido de 1 módulo. Arrastra si quieres otro tamaño — ambos se ajustan solos a la grilla. Escribe la etiqueta y Enter para guardar, Esc para cancelar. Queda guardado al toque en este navegador.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Elementos en esta página</h3>
+        <div class="boxlist" id="boxList"><p class="empty">Sin marcar todavía.</p></div>
+        <p class="status" id="status"></p>
+      </div>
+
+      <div class="panel">
+        <h3>Entregar la data</h3>
+        <p class="hint">Copia o descarga todo lo marcado (todas las secciones y páginas) como JSON y pásamelo cuando quieras.</p>
+        <div class="btnrow">
+          <button class="ghost" id="btnCopy">Copiar JSON</button>
+          <button class="ghost" id="btnDownload">Descargar JSON</button>
+          <button id="btnSync" style="background:#C8F31D;border:none;color:#121210;font-weight:600;border-radius:4px;padding:7px 12px;cursor:pointer;">Enviar al editor (recompila)</button>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label>JSON completo (también puedes pegar uno aquí y pulsar "Cargar" para restaurar)</label>
+          <textarea id="exportBox" spellcheck="false"></textarea>
+        </div>
+        <div class="btnrow">
+          <button class="ghost" id="btnLoad">Cargar desde el cuadro</button>
+          <button class="ghost" id="btnRefreshExport">Actualizar cuadro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var PG = {w:1920, h:1080};
+  var MG = {sup:90, inf:90, izq:390, der:390};
+  var GUT=20, MOD=270, NCOL=6, BASE=30;
+  var marginSide = MG.izq - (MOD+GUT); // 100
+  var STORAGE_KEY = "rastro-grilla-v2";       // por estilos
+  var STORAGE_KEY_V1 = "rastro-grilla-v1";    // versión anterior, por secciones: se lee una vez y no se borra
+
+  // Pestañas = estilos. Se pueden agregar más con «+ estilo».
+  var SECTIONS = [
+    ["permanentes","Permanentes"],["logos","Logos"],["numero-pagina","Número de página"],
+    ["titulo-capitulo","Título de capítulo"],["portadilla","Portadilla"],
+    ["texto","Textos"],["textos-cortos","Textos cortos"],
+    ["texto-figura","Texto + figura"],["pie-figura","Pies de imagen"],
+    ["seccion-figura","Sección + figura"],["seccion-larga","Sección larga 4 col"],
+    ["conclusion-espejo","Conclusión espejo"],["figura-completa","Figura completa"],
+    ["intro","Texto solo (intro)"]
+  ];
+
+  // De la versión por secciones a estilos. Las páginas de antes eran muestras de un estilo cada una.
+  function migrarV1(v1){
+    var B = v1.boxesByPageKey || {}, nuevo = {}, bg = {};
+    function poner(estilo, pag, cajas){ var k = estilo + "-" + pag; nuevo[k] = (nuevo[k] || []).concat(cajas.map(function(b){ return JSON.parse(JSON.stringify(b)); })); }
+    var p01 = B["01-1"] || [];
+    poner("permanentes", 1, p01.filter(function(b){ return b.tipo === "permanente"; }));
+    poner("textos-cortos", 1, p01.filter(function(b){ return b.tipo !== "permanente"; }));
+    var p03 = B["03-1"] || [];
+    poner("texto", 1, p03.filter(function(b){ return b.tipo === "texto"; }));
+    poner("texto", 2, B["02-1"] || []);
+    poner("titulo-capitulo", 1, p03.filter(function(b){ return b.tipo !== "texto"; }));
+    poner("portadilla", 1, B["04-1"] || []);
+    poner("numero-pagina", 1, B["05-1"] || []);
+    poner("logos", 1, B["06-1"] || []);
+    poner("texto-figura", 1, B["02b-1"] || []);
+    poner("pie-figura", 1, (B["02b-1"] || []).filter(function(b){ return b.tipo === "cita"; }));
+    // fondos de previsualización, si había
+    var mapa = {"01-1":"permanentes-1","03-1":"texto-1","02-1":"texto-2","04-1":"portadilla-1","05-1":"numero-pagina-1","06-1":"logos-1","02b-1":"texto-figura-1"};
+    Object.keys(v1.bgByPageKey || {}).forEach(function(k){ if (mapa[k]) bg[mapa[k]] = v1.bgByPageKey[k]; });
+    var pags = {};
+    Object.keys(nuevo).forEach(function(k){ var i = k.lastIndexOf("-"), e = k.slice(0, i), n = +k.slice(i + 1); (pags[e] = pags[e] || []).push(n); });
+    Object.keys(pags).forEach(function(e){ pags[e].sort(); });
+    return { pagesBySection: pags, boxesByPageKey: nuevo, bgByPageKey: bg };
+  }
+  function esV1(payload){ return payload && payload.boxesByPageKey && !payload.estilos && Object.keys(payload.boxesByPageKey).some(function(k){ return /^\d\d[a-z]?-\d+$/.test(k); }); }
+  function aplicarPayload(payload){
+    if (esV1(payload)) payload = migrarV1(payload);
+    if (payload.estilos) payload.estilos.forEach(function(e){ if (!SECTIONS.some(function(s){ return s[0] === e[0]; })) SECTIONS.push(e); });
+    state.boxesByPageKey = payload.boxesByPageKey || {};
+    SECTIONS.forEach(function(s){ state.pagesBySection[s[0]] = [1]; });
+    Object.keys(payload.pagesBySection || {}).forEach(function(s){
+      if (!SECTIONS.some(function(x){ return x[0] === s; })) SECTIONS.push([s, s]);
+      state.pagesBySection[s] = payload.pagesBySection[s];
+    });
+    state.bgByPageKey = payload.bgByPageKey || {};
+  }
+
+  // --- grilla horizontal: módulos/gutters/márgenes ---
+  var cols = [];
+  (function(){
+    var x = 0;
+    cols.push({type:"margin", x0:0, x1:marginSide});
+    x = marginSide;
+    for (var i=1;i<=NCOL;i++){
+      cols.push({type:"module", n:i, x0:x, x1:x+MOD});
+      x += MOD;
+      if (i<NCOL){ cols.push({type:"gutter", x0:x, x1:x+GUT}); x += GUT; }
+    }
+    cols.push({type:"margin", x0:x, x1:x+marginSide});
+  })();
+  var xSnapsMain = [];
+  cols.forEach(function(c){ xSnapsMain.push(c.x0); xSnapsMain.push(c.x1); });
+  xSnapsMain = Array.from(new Set(xSnapsMain)).sort(function(a,b){return a-b;});
+  var xSnaps = xSnapsMain.slice();
+  for (var i=0;i<xSnapsMain.length-1;i++) xSnaps.push((xSnapsMain[i]+xSnapsMain[i+1])/2);
+  xSnaps = Array.from(new Set(xSnaps)).sort(function(a,b){return a-b;});
+
+  var ySnapsMain = [];
+  for (var y=0; y<=PG.h; y+=BASE) ySnapsMain.push(y);
+  var ySnaps = ySnapsMain.slice();
+  for (var y2=0; y2+BASE/2<=PG.h; y2+=BASE) ySnaps.push(y2+BASE/2);
+  ySnaps = Array.from(new Set(ySnaps)).sort(function(a,b){return a-b;});
+
+  function nearest(arr, v){
+    var best = arr[0], bd = Math.abs(v-best);
+    for (var i=1;i<arr.length;i++){ var d = Math.abs(v-arr[i]); if (d<bd){bd=d; best=arr[i];} }
+    return best;
+  }
+  function moduleAt(x){
+    for (var i=0;i<cols.length;i++){ if (cols[i].type==="module" && x>=cols[i].x0 && x<=cols[i].x1) return cols[i].n; }
+    return null;
+  }
+  function moduleLabel(x0,x1){
+    var m0 = moduleAt(x0), m1 = moduleAt(Math.max(x0, x1-1));
+    if (m0==null && m1==null) return "fuera de grilla";
+    if (m0==null) m0 = "margen";
+    if (m1==null) m1 = "margen";
+    return m0===m1 ? ("módulo "+m0) : ("módulos "+m0+"–"+m1);
+  }
+  function lineLabel(y0,y1){
+    var l0 = Math.round((y0-MG.sup)/BASE)+1, l1 = Math.round((y1-MG.sup)/BASE);
+    return "líneas "+l0+"–"+(l1<l0?l0:l1);
+  }
+
+  // --- estado ---
+  var state = { section: SECTIONS[0][0], page: 1, pagesBySection: {}, boxesByPageKey: {}, bgByPageKey: {} };
+  SECTIONS.forEach(function(s){ state.pagesBySection[s[0]] = [1]; });
+
+  var svg = document.getElementById("svg");
+  var tabsSec = document.getElementById("tabsSec");
+  var tabsPage = document.getElementById("tabsPage");
+  var boxListEl = document.getElementById("boxList");
+  var statusEl = document.getElementById("status");
+  var formPanel = document.getElementById("formPanel");
+  var hintPanel = document.getElementById("hintPanel");
+  var exportBox = document.getElementById("exportBox");
+
+  function pageKey(section, page){ return section + "-" + page; }
+
+  // --- persistencia local (localStorage) ---
+  function saveLocal(){
+    try{
+      var payload = { estilos: SECTIONS, pagesBySection: state.pagesBySection, boxesByPageKey: state.boxesByPageKey, bgByPageKey: state.bgByPageKey };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      statusEl.textContent = "guardado " + new Date().toLocaleTimeString("es-CL") + " en este navegador";
+      statusEl.classList.add("ok");
+    }catch(e){
+      statusEl.textContent = "no se pudo guardar localmente (puede ser por imágenes de previsualización muy pesadas): " + (e && e.message || e);
+      statusEl.classList.remove("ok");
+    }
+  }
+
+  // Estilos agregados el 30 nov (diagramación tipo Janis). Si en este navegador todavía no tienen
+  // cajas, parten con estas; desde ahí se ajustan a mano como cualquier otro estilo.
+  var CAJAS_INICIALES = {"seccion-figura-1": [{"x0": 100, "y0": 150, "x1": 970, "y1": 210, "label": "título de sección (##)", "tipo": "titulo", "literal": false}, {"x0": 100, "y0": 240, "x1": 970, "y1": 975, "label": "texto de la sección", "tipo": "texto", "literal": false, "columnas": 2, "estilo": "cuerpo"}, {"x0": 1105, "y0": 90, "x1": 1820, "y1": 900, "label": "diagrama", "tipo": "figura", "literal": true}, {"x0": 1105, "y0": 930, "x1": 1820, "y1": 990, "label": "pie de figura APA", "tipo": "cita", "literal": true}], "seccion-larga-1": [{"x0": 100, "y0": 150, "x1": 1820, "y1": 210, "label": "título de sección (##)", "tipo": "titulo", "literal": false}, {"x0": 100, "y0": 240, "x1": 1820, "y1": 990, "label": "texto de la sección", "tipo": "texto", "literal": false, "columnas": 4, "estilo": "cuerpo"}], "seccion-larga-2": [{"x0": 100, "y0": 90, "x1": 1820, "y1": 990, "label": "texto que continúa", "tipo": "texto", "literal": false, "columnas": 4, "estilo": "cuerpo"}], "conclusion-espejo-1": [{"x0": 100, "y0": 240, "x1": 950, "y1": 990, "label": "frase destacada", "tipo": "cita", "literal": true}, {"x0": 970, "y0": 150, "x1": 1820, "y1": 210, "label": "título de conclusiones", "tipo": "titulo", "literal": false}, {"x0": 970, "y0": 240, "x1": 1820, "y1": 990, "label": "texto de conclusiones", "tipo": "texto", "literal": false, "columnas": 2, "estilo": "cuerpo"}], "figura-completa-1": [{"x0": 100, "y0": 90, "x1": 1240, "y1": 150, "label": "título de la figura", "tipo": "titulo", "literal": false}, {"x0": 100, "y0": 180, "x1": 1820, "y1": 900, "label": "diagrama a ancho completo", "tipo": "figura", "literal": true}, {"x0": 100, "y0": 930, "x1": 1240, "y1": 990, "label": "pie de figura APA", "tipo": "cita", "literal": true}]};
+  function sembrarIniciales(){
+    Object.keys(CAJAS_INICIALES).forEach(function(k){
+      if (state.boxesByPageKey[k] && state.boxesByPageKey[k].length) return;
+      state.boxesByPageKey[k] = JSON.parse(JSON.stringify(CAJAS_INICIALES[k]));
+      var i = k.lastIndexOf("-"), e = k.slice(0, i), n = +k.slice(i + 1);
+      var ps = state.pagesBySection[e] || [];
+      if (ps.indexOf(n) < 0) { ps.push(n); ps.sort(); }
+      state.pagesBySection[e] = ps;
+    });
+  }
+  function loadLocal(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var migrado = false;
+      if (!raw){ raw = localStorage.getItem(STORAGE_KEY_V1); migrado = !!raw; }   // primera vez: trae lo marcado por secciones
+      if (!raw) return false;
+      var payload = JSON.parse(raw);
+      if (payload && payload.boxesByPageKey){
+        aplicarPayload(payload);
+        if (migrado) saveLocal();
+        return true;
+      }
+    }catch(e){}
+    return false;
+  }
+
+  function renderSecTabs(){
+    tabsSec.innerHTML = "";
+    SECTIONS.forEach(function(s){
+      var b = document.createElement("button");
+      b.className = "tab" + (s[0]===state.section ? " on" : "");
+      var n = (state.boxesByPageKey[pageKey(s[0], 1)] || []).length;
+      b.textContent = s[1] + (n ? "" : " ·");
+      b.title = n ? s[1] : s[1] + " (vacío)";
+      b.onclick = function(){ state.section = s[0]; if(!state.pagesBySection[s[0]].includes(state.page)) state.page = state.pagesBySection[s[0]][0]; render(); };
+      tabsSec.appendChild(b);
+    });
+    var nuevo = document.createElement("button");
+    nuevo.className = "addpage"; nuevo.textContent = "+ estilo";
+    nuevo.onclick = function(){
+      var nombre = (prompt("Nombre del estilo nuevo (por ejemplo: Banda, Tablas, Cita destacada)") || "").trim();
+      if (!nombre) return;
+      var id = nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (!id || SECTIONS.some(function(s){ return s[0] === id; })){ alert("Ya existe un estilo con ese nombre."); return; }
+      SECTIONS.push([id, nombre]); state.pagesBySection[id] = [1];
+      state.section = id; state.page = 1; saveLocal(); render();
+    };
+    tabsSec.appendChild(nuevo);
+  }
+
+  function renderPageTabs(){
+    tabsPage.innerHTML = "";
+    var pages = state.pagesBySection[state.section];
+    pages.forEach(function(p){
+      var b = document.createElement("button");
+      b.className = "ptab" + (p===state.page ? " on" : "");
+      b.textContent = "variante " + p;
+      b.onclick = function(){ state.page = p; render(); };
+      tabsPage.appendChild(b);
+      if (pages.length>1){
+        var d = document.createElement("button");
+        d.className = "delpage"; d.textContent = "✕"; d.title="eliminar variante";
+        d.onclick = function(ev){ ev.stopPropagation(); deletePage(state.section, p); };
+        tabsPage.appendChild(d);
+      }
+    });
+    var add = document.createElement("button");
+    add.className = "addpage"; add.textContent = "+ variante";
+    add.onclick = addPage;
+    tabsPage.appendChild(add);
+  }
+
+  function addPage(){
+    var pages = state.pagesBySection[state.section];
+    var next = Math.max.apply(null, pages) + 1;
+    pages.push(next);
+    state.page = next;
+    var key = pageKey(state.section, next);
+    state.boxesByPageKey[key] = [];
+    saveLocal();
+    render();
+  }
+
+  function deletePage(section, page){
+    var pages = state.pagesBySection[section];
+    var idx = pages.indexOf(page);
+    if (idx>-1) pages.splice(idx,1);
+    var key = pageKey(section, page);
+    delete state.boxesByPageKey[key];
+    if (state.section===section && state.page===page) state.page = pages[0];
+    saveLocal();
+    render();
+  }
+
+  function currentBoxes(){
+    var key = pageKey(state.section, state.page);
+    return state.boxesByPageKey[key] || (state.boxesByPageKey[key] = []);
+  }
+
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  var TIPO_COLOR = { figura:"var(--verde)", tabla:"var(--verdeT)", cita:"var(--tenue)", nota:"var(--linea)", texto:"#5C8AE6", permanente:"var(--fg)", titulo:"#E68A5C" };
+  var TIPO_DASH = { figura:"none", tabla:"6 4", cita:"2 3", nota:"1 4", texto:"4 2", permanente:"none", titulo:"none" };
+  var TIPO_LABEL = { figura:"FIGURA", tabla:"TABLA", cita:"CITA", nota:"NOTA", texto:"TEXTO", permanente:"PERMANENTE", titulo:"TÍTULO" };
+
+  var drag = null; // {x0,y0,x1,y1}
+  var pendingBox = null;
+  var flashIdx = -1;
+  var coordsEdited = false;
+
+  function renderSvg(){
+    svg.innerHTML = "";
+    svg.appendChild(el("rect",{x:0,y:0,width:PG.w,height:PG.h,fill:"var(--bg)"}));
+
+    var bg = state.bgByPageKey[pageKey(state.section, state.page)];
+    if (bg){
+      svg.appendChild(el("image",{x:0,y:0,width:PG.w,height:PG.h,
+        "preserveAspectRatio":"xMidYMid slice",
+        opacity: bg.opacity != null ? bg.opacity : 0.6,
+        href: bg.dataUrl, "xlink:href": bg.dataUrl}));
+    }
+
+    cols.forEach(function(c){
+      if (c.type==="margin"){
+        svg.appendChild(el("rect",{x:c.x0,y:0,width:c.x1-c.x0,height:PG.h,fill:"var(--panel)",opacity:0.5}));
+      }
+    });
+    var m = {}; cols.forEach(function(c){ if(c.type==="module") m[c.n]=c; });
+    svg.appendChild(el("rect",{x:m[2].x0,y:MG.sup,width:m[3].x1-m[2].x0,height:PG.h-MG.sup-MG.inf,fill:"var(--verde)",opacity:0.07}));
+    svg.appendChild(el("rect",{x:m[4].x0,y:MG.sup,width:m[5].x1-m[4].x0,height:PG.h-MG.sup-MG.inf,fill:"var(--verdeT)",opacity:0.07}));
+
+    cols.forEach(function(c){
+      var majorL = (c.type!=="gutter");
+      svg.appendChild(el("line",{x1:c.x0,y1:0,x2:c.x0,y2:PG.h,stroke:"var(--verdeT)","stroke-width":majorL?2:1.1,opacity:majorL?0.55:0.35}));
+    });
+    svg.appendChild(el("line",{x1:PG.w,y1:0,x2:PG.w,y2:PG.h,stroke:"var(--verdeT)","stroke-width":2,opacity:0.55}));
+    for (var n=1;n<=NCOL;n++){
+      var c = m[n];
+      var t = el("text",{x:(c.x0+c.x1)/2, y:40, "text-anchor":"middle","font-family":"IBM Plex Mono, monospace","font-size":20,"font-weight":700,fill:"var(--verdeT)"});
+      t.textContent = n; svg.appendChild(t);
+    }
+    ySnapsMain.forEach(function(y){
+      var strong = (y===MG.sup || y===PG.h-MG.inf);
+      svg.appendChild(el("line",{x1:0,y1:y,x2:PG.w,y2:y,stroke:strong?"var(--verdeT)":"var(--sub)","stroke-width":strong?2.2:1,opacity:strong?0.7:0.42}));
+    });
+    var dotXsMain = xSnapsMain.filter(function(x){ return cols.some(function(c){ return c.type!=="gutter" && (c.x0===x || c.x1===x); }); });
+    xSnaps.forEach(function(x){
+      var isMainX = dotXsMain.indexOf(x) > -1;
+      ySnaps.forEach(function(y){
+        var isMainY = ySnapsMain.indexOf(y) > -1;
+        var main = isMainX && isMainY;
+        svg.appendChild(el("circle",{cx:x,cy:y,r:main?2.8:1.3,fill:"var(--verdeT)",opacity:main?0.6:(isMainX||isMainY?0.3:0.16)}));
+      });
+    });
+
+    currentBoxes().forEach(function(b, idx){
+      var g = el("g",{});
+      g.appendChild(el("rect",{x:b.x0,y:b.y0,width:b.x1-b.x0,height:b.y1-b.y0,
+        fill:TIPO_COLOR[b.tipo]||"var(--verde)", "fill-opacity":0.12,
+        stroke:TIPO_COLOR[b.tipo]||"var(--verde)","stroke-width":2,"stroke-dasharray":TIPO_DASH[b.tipo]||"none"}));
+      var tag = el("text",{x:b.x0+10,y:b.y0+26,"font-family":"IBM Plex Mono, monospace","font-size":13,"font-weight":600,fill:"var(--fg)"});
+      tag.textContent = b.literal ? b.label : ((TIPO_LABEL[b.tipo]||"") + " · " + b.label);
+      g.appendChild(tag);
+      svg.appendChild(g);
+      if (idx === flashIdx){
+        var flash = el("rect",{x:b.x0,y:b.y0,width:b.x1-b.x0,height:b.y1-b.y0,fill:"#ffffff","fill-opacity":0.85});
+        flash.appendChild(el("animate",{attributeName:"fill-opacity",values:"0.85;0",dur:"0.55s",fill:"freeze"}));
+        svg.appendChild(flash);
+      }
+    });
+
+    if (drag){
+      var x0=Math.min(drag.x0,drag.x1), x1=Math.max(drag.x0,drag.x1);
+      var y0=Math.min(drag.y0,drag.y1), y1=Math.max(drag.y0,drag.y1);
+      svg.appendChild(el("rect",{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:"var(--verde)","fill-opacity":0.18,stroke:"var(--verde)","stroke-width":2,"stroke-dasharray":"5 4"}));
+    }
+    if (!drag && pendingBox){
+      svg.appendChild(el("rect",{x:pendingBox.x0,y:pendingBox.y0,width:pendingBox.x1-pendingBox.x0,height:pendingBox.y1-pendingBox.y0,
+        fill:"#ffffff","fill-opacity":0.22,stroke:"#ffffff","stroke-width":2.4,"stroke-dasharray":"3 3"}));
+    }
+  }
+
+  function renderBoxList(){
+    var boxes = currentBoxes();
+    if (!boxes.length){ boxListEl.innerHTML = '<p class="empty">Sin marcar todavía.</p>'; return; }
+    boxListEl.innerHTML = "";
+    boxes.forEach(function(b, idx){
+      var div = document.createElement("div");
+      div.className = "boxitem";
+      var litTag = b.literal
+        ? '<span style="color:var(--verdeT); font-family:\'IBM Plex Mono\',monospace; font-size:9px;">TEXTO EXACTO</span>'
+        : '<span style="color:var(--sub); font-family:\'IBM Plex Mono\',monospace; font-size:9px;">descripción</span>';
+      var extra = (b.tipo === "texto")
+        ? (' · ' + (b.columnas||2) + ' col · ' + (b.estilo==="nota"?"nota":"cuerpo"))
+        : '';
+      div.innerHTML = '<button class="bx" title="eliminar">×</button>' +
+        '<div class="bt">' + (TIPO_LABEL[b.tipo]||"") + ' · ' + litTag + extra + '</div>' +
+        '<div class="bl">' + escapeHtml(b.label) + '</div>' +
+        '<div class="bm">' + moduleLabel(b.x0,b.x1) + ' · ' + lineLabel(b.y0,b.y1) + '</div>';
+      div.querySelector(".bx").onclick = function(){
+        boxes.splice(idx,1);
+        saveLocal();
+        render();
+      };
+      boxListEl.appendChild(div);
+    });
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; });
+  }
+
+  function renderPreviewBar(){
+    var bg = state.bgByPageKey[pageKey(state.section, state.page)];
+    var bgInfo = document.getElementById("bgInfo");
+    var bgControls = document.getElementById("bgControls");
+    var bgOpacity = document.getElementById("bgOpacity");
+    if (bg){
+      bgInfo.textContent = "cargada";
+      bgControls.hidden = false;
+      bgOpacity.value = Math.round((bg.opacity != null ? bg.opacity : 0.6) * 100);
+    } else {
+      bgInfo.textContent = "sin cargar en esta página";
+      bgControls.hidden = true;
+    }
+  }
+
+  function render(){
+    renderSecTabs();
+    renderPageTabs();
+    renderSvg();
+    renderBoxList();
+    renderPreviewBar();
+  }
+
+  document.getElementById("bgFile").addEventListener("change", function(ev){
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var key = pageKey(state.section, state.page);
+      state.bgByPageKey[key] = { dataUrl: reader.result, opacity: 0.6 };
+      saveLocal();
+      render();
+    };
+    reader.readAsDataURL(file);
+    ev.target.value = "";
+  });
+  document.getElementById("bgOpacity").addEventListener("input", function(ev){
+    var key = pageKey(state.section, state.page);
+    var bg = state.bgByPageKey[key];
+    if (!bg) return;
+    bg.opacity = ev.target.value / 100;
+    renderSvg();
+  });
+  document.getElementById("bgOpacity").addEventListener("change", saveLocal);
+  document.getElementById("bgRemove").onclick = function(){
+    var key = pageKey(state.section, state.page);
+    delete state.bgByPageKey[key];
+    saveLocal();
+    render();
+  };
+
+  function svgPoint(evt){
+    var pt = svg.createSVGPoint();
+    pt.x = evt.clientX; pt.y = evt.clientY;
+    var m = svg.getScreenCTM().inverse();
+    var p = pt.matrixTransform(m);
+    return {x:p.x, y:p.y};
+  }
+
+  svg.addEventListener("pointerdown", function(evt){
+    if (formPanel.hidden === false) return;
+    var p = svgPoint(evt);
+    var x = Math.max(0, Math.min(PG.w, p.x));
+    var y = Math.max(0, Math.min(PG.h, p.y));
+    drag = { x0:x, y0:y, x1:x, y1:y, raw0:{x:x,y:y} };
+    svg.setPointerCapture(evt.pointerId);
+  });
+  svg.addEventListener("pointermove", function(evt){
+    if (!drag) return;
+    var p = svgPoint(evt);
+    var x = Math.max(0, Math.min(PG.w, p.x));
+    var y = Math.max(0, Math.min(PG.h, p.y));
+    drag.x1 = x; drag.y1 = y;
+    renderSvg();
+  });
+  svg.addEventListener("pointerup", function(evt){
+    if (!drag) return;
+    var moved = Math.abs(drag.x1-drag.raw0.x) > 8 || Math.abs(drag.y1-drag.raw0.y) > 8;
+    var x0, x1, y0, y1;
+    if (!moved){
+      x0 = nearest(xSnaps, drag.raw0.x);
+      y0 = nearest(ySnaps, drag.raw0.y);
+      var mIdx = cols.findIndex(function(c){ return c.type==="module" && c.x0===x0; });
+      x1 = (mIdx>-1) ? cols[mIdx].x1 : nearest(xSnaps, x0+MOD);
+      if (x1<=x0) x1 = x0 + MOD;
+      y1 = Math.min(PG.h, y0 + BASE*2);
+    } else {
+      x0 = nearest(xSnaps, Math.min(drag.x0,drag.x1));
+      x1 = nearest(xSnaps, Math.max(drag.x0,drag.x1));
+      y0 = nearest(ySnaps, Math.min(drag.y0,drag.y1));
+      y1 = nearest(ySnaps, Math.max(drag.y0,drag.y1));
+      if (x1<=x0) x1 = x0 + MOD;
+      if (y1<=y0) y1 = y0 + BASE;
+    }
+    pendingBox = {x0:x0,y0:y0,x1:x1,y1:y1};
+    drag = null;
+    openForm();
+  });
+
+  function openForm(){
+    hintPanel.hidden = true;
+    formPanel.hidden = false;
+    coordsEdited = false;
+    document.getElementById("fLabel").value = "";
+    document.getElementById("fTipo").value = "figura";
+    document.getElementById("fLiteral").checked = false;
+    document.getElementById("fColumnas").value = "2";
+    document.getElementById("fEstilo").value = "cuerpo";
+    document.getElementById("textoFields").hidden = true;
+    var m0 = moduleAt(pendingBox.x0) || 1;
+    var m1 = moduleAt(Math.max(pendingBox.x0, pendingBox.x1-1)) || m0;
+    var l0 = Math.round((pendingBox.y0-MG.sup)/BASE)+1;
+    var l1 = Math.max(l0, Math.round((pendingBox.y1-MG.sup)/BASE));
+    document.getElementById("fMod0").value = m0;
+    document.getElementById("fMod1").value = m1;
+    document.getElementById("fLin0").value = l0;
+    document.getElementById("fLin1").value = l1;
+    renderSvg();
+    var fl = document.getElementById("fLabel");
+    fl.focus();
+  }
+  document.getElementById("fTipo").addEventListener("change", function(){
+    document.getElementById("textoFields").hidden = (this.value !== "texto");
+  });
+  ["fMod0","fMod1","fLin0","fLin1"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){
+      if (!pendingBox) return;
+      coordsEdited = true;
+      var b = coordsToBox();
+      pendingBox = b;
+      renderSvg();
+    });
+  });
+  function closeForm(){
+    formPanel.hidden = true;
+    hintPanel.hidden = false;
+    pendingBox = null;
+    renderSvg();
+  }
+  document.getElementById("fCancel").onclick = closeForm;
+  function coordsToBox(){
+    var m0 = parseInt(document.getElementById("fMod0").value,10);
+    var m1 = parseInt(document.getElementById("fMod1").value,10);
+    var l0 = parseInt(document.getElementById("fLin0").value,10);
+    var l1 = parseInt(document.getElementById("fLin1").value,10);
+    var m = {}; cols.forEach(function(c){ if(c.type==="module") m[c.n]=c; });
+    if (!m0 || !m1 || !l0 || !l1 || !m[m0] || !m[Math.max(m0,m1)]) return pendingBox;
+    var lo = Math.min(m0,m1), hi = Math.max(m0,m1);
+    var x0 = m[lo].x0, x1 = m[hi].x1;
+    var y0 = MG.sup + (Math.min(l0,l1)-1)*BASE;
+    var y1 = MG.sup + Math.max(l0,l1)*BASE;
+    y0 = Math.max(0, y0); y1 = Math.min(PG.h, y1);
+    return {x0:x0,y0:y0,x1:x1,y1:y1};
+  }
+  function saveForm(){
+    var label = document.getElementById("fLabel").value.trim();
+    if (!label) { document.getElementById("fLabel").focus(); return; }
+    var tipo = document.getElementById("fTipo").value;
+    var literal = document.getElementById("fLiteral").checked;
+    if (tipo === "permanente") label = label.toUpperCase();
+    var b = coordsEdited ? coordsToBox() : pendingBox;
+    var box = { x0:b.x0, y0:b.y0, x1:b.x1, y1:b.y1, label:label, tipo:tipo, literal:literal };
+    if (tipo === "texto"){
+      box.columnas = parseInt(document.getElementById("fColumnas").value, 10);
+      box.estilo = document.getElementById("fEstilo").value;
+    }
+    var boxes = currentBoxes();
+    boxes.push(box);
+    flashIdx = boxes.length - 1;
+    saveLocal();
+    closeForm();
+    render();
+    flashIdx = -1;
+  }
+  document.getElementById("fSave").onclick = saveForm;
+  document.getElementById("fLabel").addEventListener("keydown", function(ev){
+    if (ev.key==="Enter"){ ev.preventDefault(); saveForm(); }
+    if (ev.key==="Escape"){ ev.preventDefault(); closeForm(); }
+  });
+
+  // --- exportar / importar ---
+  function fullDump(){
+    return JSON.stringify({ version: 2, estilos: SECTIONS, pagesBySection: state.pagesBySection, boxesByPageKey: state.boxesByPageKey }, null, 2);
+  }
+  function refreshExportBox(){ exportBox.value = fullDump(); }
+  document.getElementById("btnRefreshExport").onclick = refreshExportBox;
+  document.getElementById("btnCopy").onclick = function(){
+    refreshExportBox();
+    exportBox.select();
+    try{
+      navigator.clipboard.writeText(exportBox.value).then(function(){
+        statusEl.textContent = "JSON copiado al portapapeles";
+        statusEl.classList.add("ok");
+      }).catch(function(){ document.execCommand("copy"); });
+    }catch(e){ document.execCommand("copy"); }
+  };
+  document.getElementById("btnDownload").onclick = function(){
+    refreshExportBox();
+    var blob = new Blob([exportBox.value], {type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "grilla-rastro-" + new Date().toISOString().slice(0,10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+  document.getElementById("btnLoad").onclick = function(){
+    try{
+      var payload = JSON.parse(exportBox.value);
+      if (payload && payload.boxesByPageKey){
+        aplicarPayload(payload);   // acepta también un JSON de la versión por secciones
+        if (!state.pagesBySection[state.section]) state.section = SECTIONS[0][0];
+        saveLocal();
+        render();
+        statusEl.textContent = "cargado desde el cuadro";
+        statusEl.classList.add("ok");
+      }
+    }catch(e){
+      statusEl.textContent = "JSON inválido: " + e.message;
+      statusEl.classList.remove("ok");
+    }
+  };
+
+  loadLocal();
+  sembrarIniciales();
+  render();
+
+  // Enviar la grilla al servidor del editor de memoria, que la guarda y recompila la v2.
+  var btnSync = document.getElementById("btnSync");
+  if (btnSync) btnSync.onclick = function(){
+    btnSync.disabled = true; var txt0 = btnSync.textContent; btnSync.textContent = "enviando…";
+    fetch("http://127.0.0.1:8790/api/grilla", { method:"PUT", headers:{"Content-Type":"application/json"}, body: fullDump() })
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+      .then(function(res){
+        if (res.ok && res.j.ok){ btnSync.textContent = "✓ " + (res.j.paginas||"") + " páginas — recarga el editor"; }
+        else { btnSync.textContent = "✗ " + (res.j.error || "error"); }
+        setTimeout(function(){ btnSync.textContent = txt0; btnSync.disabled = false; }, 4000);
+      })
+      .catch(function(e){ btnSync.textContent = "✗ ¿servidor abierto?"; setTimeout(function(){ btnSync.textContent = txt0; btnSync.disabled = false; }, 4000); });
+  };
+  refreshExportBox();
+})();
+</script>
+</body>
+</html>

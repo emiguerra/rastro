@@ -1,0 +1,164 @@
+[
+ {
+  "id": "ambitos",
+  "sec": "§2 Marco",
+  "titulo": "Intersección de los 3 ámbitos",
+  "fuente": "Reemplaza la Figura 1 del seminario.",
+  "sub": "Vigilancia · Diseño crítico-phygital · Postfenomenología → rastro.",
+  "estado": "hecha"
+ },
+ {
+  "id": "eva",
+  "sec": "§10 Resultados",
+  "titulo": "EVA por participante",
+  "fuente": "Hojas de medición, 16 nov 2026.",
+  "sub": "Cuánto se sintió en el cuerpo (0–10). Umbral 7: 3 de 5 lo superan.",
+  "estado": "hecha"
+ },
+ {
+  "id": "sorpresa",
+  "sec": "§10 Resultados",
+  "titulo": "Mapa de sorpresa",
+  "fuente": "Pauta de observación, 16 nov 2026.",
+  "sub": "Lo que la app extrajo —ubicación, rostro, galería— casi nadie sabía.",
+  "estado": "hecha"
+ },
+ {
+  "id": "encuesta",
+  "sec": "§3 Problemática",
+  "titulo": "Resignación informada (N=49)",
+  "fuente": "Encuesta propia, 2026.",
+  "sub": "67 / 61 / 47 / 77%. El 77% es el hallazgo clave.",
+  "estado": "hecha"
+ },
+ {
+  "id": "emociones",
+  "sec": "§10 Resultados",
+  "titulo": "Mapa de lo que sintieron",
+  "fuente": "Hojas de medición, 16 nov 2026.",
+  "sub": "Scatter valencia×activación; campo verde+amarillo. Todo cae en activado+desagradable.",
+  "estado": "hecha"
+ },
+ {
+  "id": "red",
+  "sec": "§2 Marco",
+  "titulo": "Red del marco y referentes",
+  "fuente": "Elaboración propia.",
+  "sub": "Ámbitos → autores → rastro. Jerarquiza referentes.",
+  "estado": "hecha"
+ },
+ {
+  "id": "anatomia",
+  "sec": "§7 Proceso",
+  "titulo": "Anatomía del expediente",
+  "fuente": "Elaboración propia.",
+  "sub": "Cada parte del expediente térmico, anotada (esquema).",
+  "estado": "hecha"
+ },
+ {
+  "id": "timeline",
+  "sec": "§10 Metodología",
+  "titulo": "Fases del estudio",
+  "fuente": "Elaboración propia.",
+  "sub": "pre → semana → evento → seguimiento ~7 días.",
+  "estado": "hecha"
+ },
+ {
+  "id": "hitos",
+  "sec": "§8 Gestión",
+  "titulo": "Línea de hitos",
+  "fuente": "Elaboración propia.",
+  "sub": "Plan operativo del proyecto.",
+  "estado": "hecha"
+ },
+ {
+  "id": "ejes",
+  "sec": "§1 Antecedentes",
+  "titulo": "Los 5 casos en dos ejes",
+  "fuente": "Seminario p.5.",
+  "sub": "3 casos (estímulo ausente) + 2 (error impune). Antecedentes directos de rastro.",
+  "estado": "hecha"
+ },
+ {
+  "id": "nodos",
+  "sec": "§2 Marco",
+  "titulo": "Tres nodos teóricos",
+  "fuente": "Seminario p.4/10.",
+  "sub": "Extracción invisible · sesgo algorítmico · encarnación.",
+  "estado": "hecha"
+ },
+ {
+  "id": "arbol",
+  "sec": "§3 Fundamentación",
+  "titulo": "Árbol de problemas",
+  "fuente": "Seminario p.23.",
+  "sub": "Texto como textura (ATMOS). Causas abajo, efectos arriba, problema denso al centro.",
+  "estado": "hecha"
+ },
+ {
+  "id": "clearview",
+  "sec": "§1 Antecedentes",
+  "titulo": "Clearview: 30.000M / 3.100",
+  "fuente": "AP Países Bajos, 2024.",
+  "sub": "30.000 millones de imágenes · 3.100 agencias.",
+  "estado": "hecha"
+ },
+ {
+  "id": "gender",
+  "sec": "§1 Antecedentes",
+  "titulo": "Gender Shades: 34,7 vs 0,8%"
+ },
+ {
+  "id": "arquitecturas",
+  "sec": "§7 Proceso",
+  "titulo": "Las 3 arquitecturas",
+  "fuente": "Bitácora.",
+  "sub": "Arcos concéntricos: entregable 1 → instalación phygital → app. Cada capa expande la anterior.",
+  "estado": "hecha"
+ },
+ {
+  "id": "canal",
+  "sec": "§7 Proceso",
+  "titulo": "Prueba de canal (metadatos)",
+  "fuente": "Bitácora, 10 oct 2026.",
+  "sub": "Qué canal conserva metadatos: casi ninguno.",
+  "estado": "hecha"
+ },
+ {
+  "id": "foda",
+  "sec": "§8 Gestión",
+  "titulo": "Análisis FODA",
+  "fuente": "Elaboración propia.",
+  "sub": "Fortalezas · Oportunidades · Debilidades · Amenazas de rastro.",
+  "estado": "hecha"
+ },
+ {
+  "id": "canvas",
+  "sec": "§8 Gestión",
+  "titulo": "Modelo Canvas"
+ },
+ {
+  "id": "pipeline-metadatos",
+  "sec": "§7 Proceso",
+  "titulo": "Pipeline de metadatos",
+  "fuente": "Bitácora, sistema de metadatos.",
+  "sub": "Captura GPS → point-in-polygon → descarte de la coordenada. El descarte es la decisión de privacidad.",
+  "estado": "hecha"
+ },
+ {
+  "id": "evento-vivo",
+  "sec": "§7 Proceso",
+  "titulo": "El evento en vivo",
+  "fuente": "Bitácora del proyecto, 16 nov 2026.",
+  "sub": "iPad reconoce → investigadora confirma → proyección → impresión. La máquina propone, la persona decide.",
+  "estado": "hecha"
+ },
+ {
+  "id": "timeline-implementacion",
+  "sec": "§7 Proceso",
+  "titulo": "Implementación (Flutter)",
+  "fuente": "Bitácora del proyecto, 20 oct – 3 nov 2026.",
+  "sub": "Del toolchain al bug del avatar: 7 hitos, 20 oct – 3 nov.",
+  "estado": "hecha"
+ }
+]

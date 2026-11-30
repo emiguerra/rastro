@@ -1,0 +1,23 @@
+# Salidas generadas (Typst / editor)
+*.pdf
+pag-*.png
+rev*.png
+revfull-*.png
+preview-*.png
+muestra-*.png
+anclajes*.png
+s04-*.png
+__pycache__/
+.DS_Store
+editor/historial/
+editor/_catalogo/
+respaldos/
+
+# Fotos y arte pesado (incluye datos de participantes): no van al repo público
+fotos/
+fotos-cap/
+fotos-sesion/
+portada/
+portadillas/
+portadillas-svg/
+identidad/

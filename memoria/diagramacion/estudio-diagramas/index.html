@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio de diagramas · rastro</title>
+<style>
+  /* Tokens de la memoria: diagramacion/rastro.typ y editor/esquema.json */
+  :root {
+    --negro:#121210; --caja:#1E1E1A; --linea:#34342C; --tinta:#ECECE2; --tenue:#7E7E72;
+    --lima:#C8F31D; --verde:#8FE000; --rojo:#FF4040; --amarillo:#E8C547;
+    --titulos:"Martian Mono", ui-monospace, monospace; --cuerpo:"JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing:border-box; margin:0; padding:0 }
+  body { background:var(--negro); color:var(--tinta); font:400 12.5px/1.5 var(--cuerpo); min-height:100vh }
+  b, strong, h1, h2, h3, h4 { font-family:var(--titulos); font-weight:600 }
+  header { display:flex; align-items:center; gap:12px; padding:14px 24px; border-bottom:1px solid var(--linea); background:var(--negro); position:sticky; top:0; z-index:10; flex-wrap:wrap }
+  header .marca { font:600 13px var(--titulos); letter-spacing:.08em; text-transform:uppercase; margin-right:auto; cursor:pointer }
+  header .marca span { color:var(--lima) }
+  button, select { font:500 11.5px var(--titulos); letter-spacing:.04em; border:1px solid var(--linea); background:var(--caja); color:var(--tinta); padding:7px 14px; border-radius:0; cursor:pointer }
+  button.principal { background:var(--lima); color:var(--negro); border-color:var(--lima) }
+  button:hover { border-color:var(--lima) }
+  .oculto { display:none !important }
+
+  /* Dashboard */
+  .resumen { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:1px; margin:22px 24px 6px; background:var(--linea); border:1px solid var(--linea) }
+  .kpi { background:var(--negro); padding:14px 16px }
+  .kpi .n { font:600 28px/1.1 var(--titulos) }
+  .kpi .t { color:var(--tenue); font-size:11.5px; margin-top:4px }
+  .kpi.ok .n { color:var(--lima) } .kpi.mal .n { color:var(--rojo) } .kpi.pend .n { color:var(--amarillo) }
+  .filtros { display:flex; gap:6px; flex-wrap:wrap; padding:14px 24px; align-items:center }
+  .chip { border:1px solid var(--linea); padding:4px 10px; font:500 10.5px var(--titulos); letter-spacing:.06em; text-transform:uppercase; color:var(--tenue); cursor:pointer }
+  .chip.on { border-color:var(--lima); color:var(--lima) }
+  .capitulo { padding:6px 24px 18px }
+  .capitulo h2 { font:600 12px var(--titulos); letter-spacing:.1em; text-transform:uppercase; margin:14px 0 10px; display:flex; gap:10px; align-items:baseline }
+  .capitulo h2 small { color:var(--tenue); font:400 11px var(--cuerpo); letter-spacing:0; text-transform:none }
+  .grilla { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px }
+  .card { background:var(--negro); border:1px solid var(--linea); cursor:pointer; display:flex; flex-direction:column; transition:border-color .12s }
+  .card:hover { border-color:var(--lima) }
+  .card .mini { aspect-ratio:1.375; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--linea); background:var(--negro); padding:6px }
+  .card .mini svg { width:100%; height:100% }
+  .card .mini.pendiente { background:repeating-linear-gradient(45deg,#121210,#121210 8px,#17170f 8px,#17170f 16px); color:var(--tenue); font-size:11.5px; padding:22px; text-align:center }
+  .card .meta { padding:11px 14px 13px; display:grid; gap:6px }
+  .card .meta b { font-size:12px }
+  .card .sub { color:var(--tenue); font-size:11px }
+  .badges { display:flex; gap:6px; flex-wrap:wrap }
+  .badge { font:500 9.5px var(--titulos); letter-spacing:.06em; text-transform:uppercase; padding:2px 7px; border:1px solid var(--linea); color:var(--tenue); white-space:nowrap }
+  .badge.ok { border-color:var(--lima); color:var(--lima) }
+  .badge.mal { border-color:var(--rojo); color:var(--rojo) }
+  .badge.pend { border-color:var(--amarillo); color:var(--amarillo) }
+  .badge.rev { border-color:var(--tinta); color:var(--tinta) }
+  .badge.alta { background:var(--lima); color:var(--negro); border-color:var(--lima) }
+  .badge.est { border-style:dashed }
+
+  /* Editor */
+  #editor { display:grid; grid-template-columns:360px 1fr 300px; min-height:calc(100vh - 58px) }
+  aside { border-right:1px solid var(--linea); background:var(--negro); display:flex; flex-direction:column; padding:16px; gap:10px }
+  aside h3 { font-size:13px }
+  aside .sub { color:var(--tenue); font-size:11.5px; margin-top:-6px }
+  textarea { min-height:300px; flex:1; resize:vertical; border:1px solid var(--linea); background:var(--caja); padding:12px; font:12px/1.6 var(--cuerpo); color:var(--tinta); tab-size:2; white-space:pre; overflow:auto }
+  textarea:focus { outline:none; border-color:var(--lima) }
+  .estado { padding:10px 12px; font-size:12px; border:1px solid var(--linea) }
+  .estado.ok { border-color:var(--lima); color:var(--lima) }
+  .estado.mal { border-color:var(--rojo); color:#ff8a8a }
+  .estado ul { margin:6px 0 0 16px; max-height:140px; overflow:auto }
+  .estado .avisos { margin-top:10px; padding-top:8px; border-top:1px dashed var(--linea); color:var(--amarillo) }
+  details { border-top:1px dashed var(--linea); padding-top:8px }
+  summary { cursor:pointer; color:var(--tenue) }
+  pre { font:11px/1.55 var(--cuerpo); color:var(--tenue); white-space:pre-wrap; margin-top:6px }
+  .lienzo { overflow:auto; padding:28px; display:flex; flex-direction:column; align-items:center; gap:10px }
+  #vista { width:100%; max-width:1300px; background:var(--negro); outline:1px solid var(--linea) }
+  #vista svg { display:block; width:100%; height:auto }
+  .nota { color:var(--tenue); font-size:11.5px }
+  #aviso { color:var(--lima); font-size:11.5px }
+
+  /* Panel de estilo */
+  #panelEstilo { border-right:none; border-left:1px solid var(--linea); gap:14px; overflow:auto; max-height:calc(100vh - 58px); position:sticky; top:58px; overflow-x:hidden }
+  #panelEstilo, #panelEstilo > * { min-width:0 }
+  #panelEstilo h3 { display:flex; justify-content:space-between; align-items:baseline }
+  .seg { display:flex; border:1px solid var(--linea); padding:2px; gap:2px }
+  .seg span { flex:1 1 0; min-width:0; text-align:center; padding:4px 3px; cursor:pointer; font-size:10.5px; color:var(--tenue); display:flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap }
+  .seg.punt span { flex-direction:column; gap:1px; padding:5px 2px; font-size:10px }
+  .seg span.on { background:var(--tinta); color:var(--negro) }
+  .grupoE { display:grid; gap:7px }
+  .grupoE h4 { font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--tenue) }
+  .grupoE .nota { margin-top:-3px }
+  .muestras { display:flex; gap:6px; flex-wrap:wrap }
+  .muestra { width:28px; height:28px; cursor:pointer; border:2px solid var(--negro); box-shadow:0 0 0 1px var(--linea) }
+  .muestra.on { box-shadow:0 0 0 2px var(--tinta) }
+  .muestra.auto { background:conic-gradient(#C8F31D 0 50%, #8FE000 0) }
+  .fila { display:grid; grid-template-columns:26px minmax(0,1fr) auto; gap:8px; align-items:center; font-size:11.5px }
+  .fila input[type=color] { width:26px; height:26px; border:none; padding:0; background:none; cursor:pointer }
+  .fila code { font:11px var(--cuerpo); color:var(--tenue) }
+  .rango { display:grid; grid-template-columns:minmax(0,1fr) 40px; gap:8px; align-items:center; font-size:11.5px }
+  .rango label { display:grid; gap:3px }
+  .rango input { width:100%; accent-color:var(--lima) }
+  .rango output { text-align:right; font:11px var(--cuerpo) }
+  .cambios { padding:9px 11px; font-size:11.5px; border:1px solid var(--linea) }
+  .cambios.milla { border-color:var(--lima); color:var(--lima) }
+  .cambios ul { margin:4px 0 0 16px }
+  @media (max-width:1180px){ #editor{ grid-template-columns:340px 1fr } #panelEstilo{ grid-column:1 / -1; position:static; max-height:none; border-left:none; border-top:1px solid var(--linea) } }
+  @media (max-width:860px){ #editor{ grid-template-columns:1fr } aside{ border-right:none; border-bottom:1px solid var(--linea) } }
+</style>
+</head>
+<body>
+<header>
+  <div class="marca" id="inicio">Estudio de diagramas <span>·</span> rastro</div>
+  <span id="aviso"></span>
+  <span id="botonesDash">
+    <button id="todos">Descargar todos los SVG</button>
+  </span>
+  <span id="botonesEditor" class="oculto">
+    <button id="volver">← Dashboard</button>
+    <button id="copiar">Copiar SVG</button>
+    <button id="png">Descargar PNG</button>
+    <button id="svg" class="principal">Descargar SVG</button>
+  </span>
+</header>
+
+<main id="dash">
+  <section class="resumen" id="resumen"></section>
+  <nav class="filtros" id="filtros"></nav>
+  <div id="capitulos"></div>
+</main>
+
+<main id="editor" class="oculto">
+  <aside>
+    <h3 id="edTitulo"></h3>
+    <div class="sub" id="edSub"></div>
+    <select id="plantilla"></select>
+    <textarea id="texto" spellcheck="false" wrap="off"></textarea>
+    <div id="estado" class="estado"></div>
+    <div id="paraMemoria" class="estado"></div>
+    <button id="restaurar">Volver al texto original</button>
+    <details><summary>Cómo se escribe</summary><pre id="ayuda"></pre></details>
+  </aside>
+  <section class="lienzo">
+    <div id="vista"></div>
+    <p class="nota">Lámina de 660 × 480 sobre el negro de la memoria. Typst la amplía al recuadro de 880 × 640 pt de la página con diagrama al costado. El SVG se exporta sin fondo. Lo marcado en rojo son superposiciones y no se exporta.</p>
+  </section>
+  <aside id="panelEstilo"></aside>
+</main>
+
+<script src="fuentes.js"></script>
+<script src="cargar-fuentes.js"></script>
+<script src="ejemplos.js"></script>
+<script src="app.js"></script>
+<script src="plantillas2.js"></script>
+<script src="revisor.js"></script>
+<script src="estilo.js"></script>
+<script src="diagramas-datos.js"></script>
+<script src="diagramas.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+{
+  "version": 2,
+  "estilos": [
+    [
+      "permanentes",
+      "Permanentes"
+    ],
+    [
+      "logos",
+      "Logos"
+    ],
+    [
+      "numero-pagina",
+      "Número de página"
+    ],
+    [
+      "titulo-capitulo",
+      "Título de capítulo"
+    ],
+    [
+      "portadilla",
+      "Portadilla"
+    ],
+    [
+      "texto",
+      "Textos"
+    ],
+    [
+      "textos-cortos",
+      "Textos cortos"
+    ],
+    [
+      "texto-figura",
+      "Texto + figura"
+    ],
+    [
+      "pie-figura",
+      "Pies de imagen"
+    ],
+    [
+      "seccion-figura",
+      "Sección + figura"
+    ],
+    [
+      "seccion-larga",
+      "Sección larga 4 col"
+    ],
+    [
+      "conclusion-espejo",
+      "Conclusión espejo"
+    ],
+    [
+      "figura-completa",
+      "Figura completa"
+    ],
+    [
+      "intro",
+      "Texto solo (intro)"
+    ]
+  ],
+  "pagesBySection": {
+    "permanentes": [
+      1
+    ],
+    "logos": [
+      1
+    ],
+    "numero-pagina": [
+      1
+    ],
+    "titulo-capitulo": [
+      1
+    ],
+    "portadilla": [
+      1
+    ],
+    "texto": [
+      1,
+      2
+    ],
+    "textos-cortos": [
+      1
+    ],
+    "texto-figura": [
+      1
+    ],
+    "pie-figura": [
+      1
+    ],
+    "seccion-figura": [
+      1
+    ],
+    "seccion-larga": [
+      1,
+      2
+    ],
+    "conclusion-espejo": [
+      1
+    ],
+    "figura-completa": [
+      1
+    ],
+    "intro": [
+      1
+    ]
+  },
+  "boxesByPageKey": {
+    "permanentes-1": [
+      {
+        "x0": 50,
+        "y0": 30,
+        "x1": 370,
+        "y1": 60,
+        "label": "PROYECTO DE TÍTULO",
+        "tipo": "permanente",
+        "literal": true
+      },
+      {
+        "x0": 1550,
+        "y0": 30,
+        "x1": 1870,
+        "y1": 60,
+        "label": "RASTRO",
+        "tipo": "permanente",
+        "literal": true
+      },
+      {
+        "x0": 50,
+        "y0": 1020,
+        "x1": 370,
+        "y1": 1050,
+        "label": "EMILIA GUERRA",
+        "tipo": "permanente",
+        "literal": true
+      },
+      {
+        "x0": 1550,
+        "y0": 1020,
+        "x1": 1870,
+        "y1": 1050,
+        "label": "2-2026",
+        "tipo": "permanente",
+        "literal": true
+      }
+    ],
+    "textos-cortos-1": [
+      {
+        "x0": 50,
+        "y0": 630,
+        "x1": 950,
+        "y1": 915,
+        "label": "textos introductorios de capitulos",
+        "tipo": "texto",
+        "literal": false,
+        "columnas": 1,
+        "estilo": "cuerpo"
+      }
+    ],
+    "texto-1": [
+      {
+        "x0": 100,
+        "y0": 390,
+        "x1": 1260,
+        "y1": 990,
+        "label": "cuerpo de texto",
+        "tipo": "texto",
+        "literal": false,
+        "columnas": 2,
+        "estilo": "cuerpo"
+      }
+    ],
+    "texto-2": [
+      {
+        "x0": 680,
+        "y0": 180,
+        "x1": 1240,
+        "y1": 990,
+        "label": "texto parrafo 02",
+        "tipo": "texto",
+        "literal": false,
+        "columnas": 1,
+        "estilo": "cuerpo"
+      },
+      {
+        "x0": 100,
+        "y0": 180,
+        "x1": 660,
+        "y1": 990,
+        "label": "texto parrafo 01",
+        "tipo": "texto",
+        "literal": false,
+        "columnas": 1,
+        "estilo": "cuerpo"
+      }
+    ],
+    "titulo-capitulo-1": [
+      {
+        "x0": 100,
+        "y0": 150,
+        "x1": 680,
+        "y1": 210,
+        "label": "TITULOS CAPITULOS",
+        "tipo": "permanente",
+        "literal": false
+      }
+    ],
+    "portadilla-1": [
+      {
+        "x0": 235,
+        "y0": 420,
+        "x1": 1685,
+        "y1": 630,
+        "label": "TITULOS CUANDO CAMBIA EL CAPITULO",
+        "tipo": "permanente",
+        "literal": false
+      }
+    ],
+    "numero-pagina-1": [
+      {
+        "x0": 1820,
+        "y0": 480,
+        "x1": 1870,
+        "y1": 540,
+        "label": "NUMERO DE PAGINA",
+        "tipo": "permanente",
+        "literal": false
+      }
+    ],
+    "logos-1": [
+      {
+        "x0": 100,
+        "y0": 30,
+        "x1": 370,
+        "y1": 90,
+        "label": "LOGO",
+        "tipo": "permanente",
+        "literal": false
+      },
+      {
+        "x0": 1550,
+        "y0": 30,
+        "x1": 1820,
+        "y1": 90,
+        "label": "LOGO DIP",
+        "tipo": "permanente",
+        "literal": false
+      }
+    ],
+    "texto-figura-1": [
+      {
+        "x0": 100,
+        "y0": 90,
+        "x1": 970,
+        "y1": 975,
+        "label": "parrafo con diagrama",
+        "tipo": "texto",
+        "literal": false,
+        "columnas": 2,
+        "estilo": "cuerpo"
+      },
+      {
+        "x0": 1105,
+        "y0": 90,
+        "x1": 1820,
+        "y1": 900,
+        "label": "diagrama",
+        "tipo": "figura",
+        "literal": true
+      },
+      {
+        "x0": 1105,
+        "y0": 930,
+        "x1": 1820,
+        "y1": 990,
+        "label": "referencia nombre de figuras formato apa",
+        "tipo": "cita",
+        "literal": true
+      }
+    ],
+    "pie-figura-1": [
+      {
+        "x0": 1105,
+        "y0": 930,
+        "x1": 1820,
+        "y1": 990,
+        "label": "referencia nombre de figuras formato apa",
+        "tipo": "cita",
+        "literal": true
+      }
+    ],
+    "seccion-figura-1": [
+      {
+        "x0": 100,
+        "y0": 150,
+        "x1": 970,
+        "y1": 210,
+        "label": "título de sección (##)",
+        "tipo": "titulo",
+        "literal": false
+      },
+      {
+        "x0": 100,
+        "y0": 240,
+        "x1": 970,
+        "y1": 975,
+        "label": "texto de la sección",
+        "tipo": "texto",
+        "literal": false,
+        "columnas": 2,
+        "estilo": "cuerpo"
+      },
+      {
+        "x0": 1105,
+        "y0": 90,
+        "x1": 1820,
+        "y1": 900,
+        "label": "diagrama",
+        "tipo": "figura",
+        "literal": true
+      },
+      {
+        "x0": 1105,
+        "y0": 930,
+        "x1": 1820,
+        "y1": 990,
+        "label": "pie de figura APA",
+        "tipo": "cita",
+        "literal": true
+      }
+    ],
+    "seccion-larga-1": [
+      {
+        "x0": 100,
+        "y0": 150,
+        "x1": 1820,
+        "y1": 210,
+        "label": "título de sección (##)",
+        "tipo": "titulo",
+        "literal": false
+      },
+      {
+        "x0": 100,
+        "y0": 240,
+        "x1": 1820,
+        "y1": 990,
+        "label": "texto de la sección",
+        "tipo": "texto",
+        "literal": false,
+        "columnas": 4,
+        "estilo": "cuerpo"
+      }
+    ],
+    "seccion-larga-2": [
+      {
+        "x0": 100,
+        "y0": 90,
+        "x1": 1820,
+        "y1": 990,
+        "label": "texto que continúa",
+        "tipo": "texto",
+        "literal": false,
+        "columnas": 4,
+        "estilo": "cuerpo"
+      }
+    ],
+    "conclusion-espejo-1": [
+      {
+        "x0": 100,
+        "y0": 240,
+        "x1": 950,
+        "y1": 990,
+        "label": "frase destacada",
+        "tipo": "cita",
+        "literal": true
+      },
+      {
+        "x0": 970,
+        "y0": 150,
+        "x1": 1820,
+        "y1": 210,
+        "label": "título de conclusiones",
+        "tipo": "titulo",
+        "literal": false
+      },
+      {
+        "x0": 970,
+        "y0": 240,
+        "x1": 1820,
+        "y1": 990,
+        "label": "texto de conclusiones",
+        "tipo": "texto",
+        "literal": false,
+        "columnas": 2,
+        "estilo": "cuerpo"
+      }
+    ],
+    "figura-completa-1": [
+      {
+        "x0": 100,
+        "y0": 90,
+        "x1": 1240,
+        "y1": 150,
+        "label": "título de la figura",
+        "tipo": "titulo",
+        "literal": false
+      },
+      {
+        "x0": 100,
+        "y0": 180,
+        "x1": 1820,
+        "y1": 900,
+        "label": "diagrama a ancho completo",
+        "tipo": "figura",
+        "literal": true
+      },
+      {
+        "x0": 100,
+        "y0": 930,
+        "x1": 1240,
+        "y1": 990,
+        "label": "pie de figura APA",
+        "tipo": "cita",
+        "literal": true
+      }
+    ],
+    "intro-1": [
+      {
+        "x0": 100,
+        "y0": 300,
+        "x1": 970,
+        "y1": 990,
+        "label": "texto de intro, solo en su página",
+        "tipo": "texto",
+        "literal": false,
+        "columnas": 1,
+        "estilo": "cuerpo"
+      }
+    ]
+  }
+}

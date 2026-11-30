@@ -1,0 +1,43 @@
+# 9. Estado del arte
+
+<!-- grilla:red -->
+
+La revisión de referentes buscó responder cuatro preguntas. ¿Qué proyectos han convertido la vigilancia digital en una experiencia que el cuerpo registra? ¿Qué estrategias de arte y diseño han dado vuelta las tecnologías de vigilancia para generar conciencia crítica? ¿Qué métodos de investigación visual o espacial han logrado revelar infraestructuras de poder invisibles? Y, por último, ¿qué prácticas han conseguido que un sesgo algorítmico ya medido se corrija de verdad, en vez de quedar como evidencia ignorada?
+
+Los referentes no pesan lo mismo para el proyecto, y por eso se ordenan en tres categorías. Los de primera categoría son referentes directos: de ellos rastro toma su forma y su mecánica. Los de segunda comparten el gesto de dar vuelta una tecnología de vigilancia para generar conciencia, y sostienen el argumento. Los de tercera son de contexto o de contraste: ocupan un territorio vecino y ayudan a delimitar el lugar propio de este proyecto.
+
+### Primera categoría: referentes directos
+
+**Lauren McCarthy: Follower (2016).** Follower es un servicio que entrega un seguidor de carne y hueso por un día. La persona se inscribe, descarga una aplicación y espera, sin saber cuándo va a ocurrir. Un día recibe el aviso de que la están siguiendo, su ubicación se transmite a quien la sigue y, al terminar el día, recibe una fotografía de sí misma tomada a distancia, sin que haya existido ningún contacto (McCarthy, 2016). McCarthy, que era la seguidora, lo pensó como un nuevo tipo de red social: usa el deseo de tener seguidores para volver tangible una vigilancia que en la red no se ve.
+
+Es el referente más directo de rastro, porque comparte su estructura completa: una aplicación que se instala por voluntad propia, un seguimiento que ocurre sin que la persona sepa cuándo y una prueba que llega al final, en la mano. La foto de Follower es el antecedente del expediente impreso. Las diferencias marcan el aporte propio de este proyecto. En Follower la persona pide ser seguida y quien la sigue es otra persona; en rastro el participante no sabe que lo están siguiendo, y quien lo sigue es el sistema, con GPS y biometría, igual que en su vida cotidiana. Por lo tanto, rastro traslada el gesto de McCarthy desde la vigilancia humana hacia la extracción automática, la que nadie pide y nadie ve.
+
+**BeReal (Barreyat y Perreau, 2020).** Red social francesa: un aviso al día a una hora desconocida, una foto con las dos cámaras a la vez y lo de los demás bloqueado hasta publicar lo propio. Es el formato del que rastro toma su mecánica y su camuflaje. La diferencia es que BeReal muestra lo que se publica, mientras rastro conserva además lo que no se muestra (ver 7.4).
+
+### Segunda categoría: referentes conceptuales
+
+**Rafael Lozano-Hemmer: Level of Confidence (2015).** Instalación que reprograma algoritmos biométricos de uso policial para buscar, en el rostro de cada visitante, a los 43 estudiantes desaparecidos de Ayotzinapa (Lozano-Hemmer, 2015). Comparte con rastro el gesto de usar una herramienta de extracción como instrumento de conciencia, y lo hace desde América Latina (ver Ámbito 2).
+
+**Wafaa Bilal: Domestic Tension (2007) y …And Counting (2010).** En Domestic Tension, Bilal se encerró un mes en una galería de Chicago mientras cualquier persona podía dispararle por internet con una pistola de paintball, y recibió más de 65.000 disparos (Bilal y Lydersen, 2008). En …And Counting se tatuó en la espalda un punto por cada muerto de la guerra de Irak (Bilal, 2010). Ambas obras traducen una violencia que el público no ve en algo que el cuerpo registra, aunque el cuerpo que ponen es el del artista (ver Ámbito 3).
+
+**Limor Fried: Social Defense Mechanisms (2005).** Tesis de maestría en el MIT, inscrita en el diseño noir de Dunne y Raby, con dispositivos como Wave Bubble, un bloqueador personal de señales de radio. Su aporte es metodológico: el dispositivo tiene que funcionar de verdad (Fried, 2005), y por eso rastro captura y devuelve datos reales, sin simularlos.
+
+### Tercera categoría: referentes de contexto y contraste
+
+**Forensic Architecture (2010–presente).** Agencia de investigación de Goldsmiths, Universidad de Londres, fundada por Eyal Weizman (Weizman, 2017) y premiada en 2024 con el Right Livelihood por sus métodos forenses digitales (Right Livelihood, 2024). Valida la traducción de datos en experiencia espacial como forma de producir conocimiento, aunque trabaja para tribunales y comisiones, lejos del usuario común (ver El expediente y el cuerpo en Chile).
+
+**Adam Harvey: CV Dazzle (2010) y HyperFace (2017).** Maquillaje, peinados y patrones textiles para que el reconocimiento facial no detecte un rostro (Harvey, 2010, 2017). Funciona como contraste: Harvey busca volverse invisible frente a la vigilancia, y rastro busca hacerla sentir.
+
+**Algorithmic Justice League (2016–presente).** Lleva el hallazgo de Gender Shades (ver Caso 4) a una campaña sostenida de incidencia, y Raji y Buolamwini (2019) mostraron que nombrar públicamente a las empresas auditadas produjo mejoras reales. Delimita el otro extremo del campo: sostiene presión pública sobre un error ya visible, en vez de revelar una extracción oculta.
+
+## Conclusiones del estado del arte
+
+<!-- grilla:brecha -->
+
+El análisis de los referentes revela cuatro hallazgos que orientan directamente la formulación de este proyecto. El primero es una convergencia creciente entre arte, diseño crítico e investigación de derechos humanos en torno a la materialización de lo invisible. Desde la inversión de algoritmos biométricos de Lozano-Hemmer hasta la metodología contraforense de Forensic Architecture, pasando por la obra corporal de Bilal y la contravigilancia de Harvey, los referentes demuestran que intervenir las infraestructuras de vigilancia desde el propio territorio del diseño es un gesto políticamente legítimo y operativamente posible, que ya salió del plano teórico.
+
+El segundo es que los proyectos más impactantes son los que logran activar una experiencia corporal o afectiva, más allá de informar. La diferencia entre leer sobre Ayotzinapa y verse superpuesto al rostro de un desaparecido (Lozano-Hemmer), o entre saber que la guerra existe y dispararle a un hombre a través de internet (Bilal), respalda la hipótesis central de este proyecto: hay un tipo de comprensión que el cuerpo produce y que el procesamiento intelectual no puede replicar. Pero los mismos referentes señalan un límite. Bilal usa su propio cuerpo como medio, y el visitante queda fuera; Lozano-Hemmer necesita una sala y un visitante que fue a verla; y Forensic Architecture trabaja para foros institucionales, lejos del entorno cotidiano del usuario. La experiencia corporal que producen depende de condiciones de recepción que el usuario común no habita.
+
+El tercer hallazgo, y el más determinante para este proyecto, lo aporta Fried (2005): la funcionalidad real es la condición que distingue el empoderamiento genuino de la representación, mucho más que un detalle técnico. Un dispositivo Noir que no funciona de verdad genera discurso, pero no agencia. Fried lo argumenta con precisión cuando un colega le sugiere que las piezas conceptuales serían igualmente efectivas: no lo son, porque «el sentido de "liberación" que proviene de usar dispositivos Noir se ve disminuido cuando no existe control real» (p. 24). Ese principio delimita la brecha que ninguno de los referentes analizados ocupa plenamente: un dispositivo que trabaje con datos reales de una persona común, extraídos durante su vida cotidiana, y que se los devuelva de una forma que el cuerpo pueda registrar. Follower es el que más se acerca, pero en él la persona pide ser seguida y quien la sigue es otra persona: la extracción automática, la que nadie pide, sigue sin devolverse. Lo que falta, en vez de otra representación de la vigilancia, es la vigilancia misma devuelta a quien la recibió.
+
+El cuarto hallazgo es el más incómodo de los cuatro: ningún referente analizado demuestra que la evidencia, por sólida que sea, produzca por sí sola su propia corrección. La Algorithmic Justice League prueba que auditar y publicar mueve a una empresa solo mientras alguien sostiene la atención pública sobre ella; en el instante en que esa atención se dispersa, el incentivo desaparece con ella. Ese hallazgo delimita un tipo de intervención que ningún otro referente de esta revisión ocupa: uno que no dependa de mantener viva la presión externa, porque en vez de convencer a un público de que el error existe, lo hace evidente en el cuerpo de la persona que lo experimenta, cuando lo extraído vuelve a ella, sin intermediario que pueda cansarse o mirar para otro lado.

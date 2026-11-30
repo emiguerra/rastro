@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minuta · martes 17</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+  :root{ --bg:#0d0d0b; --fg:#f0f0ee; --accent:#8FE000; --muted:#6a6a62; --card:#17170f; --border:#28281c; --warn:#ffcc00; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--bg); color:var(--fg); font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:14px; line-height:1.65; padding:48px 24px; max-width:860px; margin:0 auto; }
+  h1{ font-size:22px; color:var(--accent); letter-spacing:.04em; }
+  .fecha{ color:var(--muted); font-size:12px; margin:4px 0 8px; }
+  .meta{ color:var(--muted); font-size:12px; }
+  .meta b{ color:var(--fg); }
+  h2{ font-size:13px; color:var(--accent); letter-spacing:.10em; text-transform:uppercase;
+    margin:36px 0 10px; padding-top:18px; border-top:1px solid var(--border);
+    display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  h2 .t{ font-size:10px; color:var(--muted); letter-spacing:.06em; }
+  h3{ font-size:12px; color:var(--fg); letter-spacing:.04em; margin:16px 0 6px; }
+  p{ margin-bottom:8px; } ul{ margin:6px 0 10px 4px; list-style:none; } li{ margin-bottom:7px; padding-left:22px; position:relative; }
+  li::before{ content:'☐'; color:var(--accent); position:absolute; left:0; top:0; }
+  .sec{ color:var(--accent); font-weight:600; }
+  code{ background:var(--card); padding:1px 5px; border-radius:2px; color:#cdd; font-size:12.5px; }
+  .why{ color:var(--muted); font-size:12px; display:block; margin-top:2px; }
+  .box{ background:var(--card); border:1px solid var(--border); border-left:3px solid var(--accent);
+    border-radius:3px; padding:13px 15px; margin:12px 0; }
+  .box.warn{ border-left-color:var(--warn); }
+  .box.done{ border-left-color:var(--muted); }
+  .tag{ display:inline-block; font-size:10px; font-weight:600; padding:1px 7px; border-radius:2px;
+    letter-spacing:.04em; vertical-align:middle; }
+  .tag.a{ background:var(--accent); color:#000; }
+  .tag.w{ background:var(--warn); color:#000; }
+  .tag.m{ background:#333; color:var(--fg); }
+  table{ width:100%; border-collapse:collapse; margin:8px 0; font-size:12.5px; }
+  td{ padding:5px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  tr:last-child td{ border-bottom:none; }
+  .hora{ color:var(--accent); white-space:nowrap; }
+  .done li::before{ content:'☑'; color:var(--muted); }
+  .done li{ color:var(--muted); }
+</style>
+</head>
+<body>
+
+<h1>memoria · minuta de cierre</h1>
+<div class="fecha">martes 17 nov 2026 · todo el día · entrega <b style="color:var(--fg)">miércoles 18</b> (memoria 90% diagramada)</div>
+<p class="meta">Meta del día: <b>texto 12/12 cerrado + figuras clave montadas + compila limpio.</b> El documento ya compila en <b>41 páginas</b> con las 12 secciones; lo que falta es rematar texto cortado, pasar el evento del 16 a pasado, y —lo que más pesa— <b>montar figuras</b>.</p>
+
+<div class="box done">
+<h3>Ya está (no tocar)</h3>
+<ul class="done">
+  <li>Compila: <code>memoria.typ</code> → 41 págs, 12 secciones en grilla de 2 columnas</li>
+  <li>App + sesión del 16 nov ejecutadas (7 participantes, biometría en vivo, archivo colectivo, revelación, expedientes impresos)</li>
+  <li>11 láminas PDF ya diagramadas (capturas, galería, expediente, perfiles, cercanos, consentimientos, instrumentos…)</li>
+  <li>181 fotos de la instalación respaldadas en el disco (carpeta <code>canon</code>, espejada con el EOS)</li>
+</ul>
+</div>
+
+<h2><span>A · Cerrar texto cortado</span><span class="t">~1 h · rápido, alto impacto</span></h2>
+<p class="meta">Frases que terminan en una referencia vacía o en dos puntos. Son errores visibles a simple vista en el PDF.</p>
+<ul>
+  <li><span class="sec">§06 Área</span> — cerrar 4 referencias cruzadas vacías: <code>«Calendario real en __»</code>, <code>«ya está argumentada en __ y __»</code>, <code>«Consecuencias en __»</code>, <code>«material de __»</code>.
+    <span class="why">Poner el § o la lámina que corresponde (p. ej. calendario → §10 / instrumentos; consecuencias → §07 proceso).</span></li>
+  <li><span class="sec">§09 Referentes</span> — llenar las dos secciones vacías: <code>## Lo que falta agregar</code> y <code>## Revisión visual</code>.
+    <span class="why">El resto del capítulo está vigente; solo faltan estos dos bloques.</span></li>
+  <li><span class="sec">§01 Introducción</span> — cerrar <code>«ver la advertencia de __»</code>.</li>
+  <li><span class="sec">§07.6</span> — la sección «Metodología de trabajo» termina en dos puntos y apunta a <code>metodo-registro-del-proceso.md</code>: pegar/resumir ese contenido o cerrar la frase.</li>
+</ul>
+
+<h2><span>B · Incorporar el evento del 16 (material fresco)</span><span class="t">~2–3 h</span></h2>
+<div class="box warn">
+<b><span class="tag w">OJO</span> El evento ya ocurrió, pero el texto lo narra en futuro.</b> §10 y §06.4 dicen «seis o siete participantes», «debería gatillar», «ventana post-evento». Hay que pasarlo a <b>pasado real</b> — pero sin inventar resultados que aún no están.
+</div>
+<ul>
+  <li><span class="sec">§10 Metodología</span> y <span class="sec">§06.4 Usuario</span> — pasar de condicional a pasado: <b>7 participantes reales</b>, qué se ejecutó (biometría en vivo, archivo colectivo, revelación de galería, expediente impreso, el desengaño con la actriz).
+    <span class="why">Es la primera vez que el proyecto tiene usuarios reales en vez de perfil inferido — eso hay que cobrarlo.</span></li>
+  <li><span class="tag w">NO inventar</span> Los datos post-evento (MAIA / EVA / desinstalación, ventana de ~7 días) <b>aún están en curso</b> — el evento fue ayer. Marcarlos como «en recolección», no poner cifras.</li>
+  <li><span class="sec">§07 Proceso</span> — agregar la entrada del <b>montaje y la sesión en vivo</b> (16 nov) como último hito del proceso: iPad→puente→monitor, el expediente térmico, el trigger manual. El proceso incluye el día del evento.</li>
+</ul>
+
+<h2><span>C · Diagramación · montar figuras</span><span class="t">~3–4 h · lo que más pesa para el 90%</span></h2>
+<p class="meta">El maestro <code>memoria.typ</code> hoy no monta ninguna figura («se montan a mano aparte»). Un documento de tesis 90% diagramado necesita las imágenes clave colocadas, no solo el texto fluido.</p>
+<ul>
+  <li><b>Seleccionar ~15–25 fotos</b> de la instalación (de las 181 en <code>canon</code>): montaje, público usando la app, el monitor de biometría, el expediente saliendo de la térmica, el momento del desengaño.
+    <span class="why">No todas — una curaduría que cuente el arco de la sesión.</span></li>
+  <li><b>Montar figuras en la grilla</b>: capturas de la app (dual BeReal), el expediente impreso, el mapa de movimientos, la pantalla de biometría, el archivo colectivo.</li>
+  <li><b>Integrar las láminas PDF ya hechas</b> como figuras o anexo: <code>expediente</code>, <code>galeria-expediente</code>, <code>perfiles-todos</code>, <code>cercanos-participantes</code>, <code>capturas-todos</code>.</li>
+  <li><b>Revisar flujo en grilla</b>: viudas/huérfanas, portadillas de cada §, que ninguna columna quede rota o con una línea suelta.</li>
+</ul>
+
+<h2><span>D · Verificación · gate antes de entregar</span><span class="t">~1 h</span></h2>
+<ul>
+  <li><span class="tag w">GATE citas</span> Verificar antes de dejar fijo (no asumir de memoria):
+    <span class="why">· Ginzburg / paradigma indiciario — la cita «remontarse desde datos experimentales aparentemente secundarios…» (aparece en §02 y §05) · epígrafe de Zurita · Ley 21.719 (vigencia/ventana) · MAIA (Mehling et al., 2018/2012) · validación chilena (Valenzuela-Moguillansky &amp; Reyes-Reyes, 2015).</span></li>
+  <li><b>Compilar final</b>: <code>typst compile memoria.typ "pag-{p}.png" --font-path fonts --root ..</code> y revisar el PDF completo de corrido.</li>
+  <li><b>Español chileno</b> en todo lo nuevo — sin modismos rioplatenses.</li>
+</ul>
+
+<h2><span>Orden sugerido del día</span><span class="t">tú marcas el ritmo</span></h2>
+<table>
+  <tr><td class="hora">Mañana</td><td><b>A</b> (texto cortado) → arranque rápido, el documento queda sin agujeros visibles</td></tr>
+  <tr><td class="hora">Mediodía</td><td><b>B</b> (evento del 16 a pasado) → mientras está fresco en la cabeza</td></tr>
+  <tr><td class="hora">Tarde</td><td><b>C</b> (figuras) → el bloque largo, con la cabeza puesta solo en diagramar</td></tr>
+  <tr><td class="hora">Noche</td><td><b>D</b> (verificación + compilar final) → cierre y respaldo del PDF</td></tr>
+</table>
+
+<div class="box">
+<b>Para el 90% basta con:</b> texto 12/12 sin cortes · evento en pasado · figuras clave montadas · compila limpio.
+El 10% restante (datos post-evento, pulido fino de grilla, anexos completos) queda documentado como «en curso» y no bloquea la entrega.
+</div>
+
+</body>
+</html>
